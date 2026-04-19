@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoSales AI — ИИ-ассистент для торговых точек</title>
+    <!-- Шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Основные стили -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Анимированный фон -->
+    <div class="liquid-bg">
+        <div class="liquid-blob"></div>
+        <div class="liquid-blob"></div>
+    </div>
+    <div class="neural-container" id="neuralNetwork"></div>
+
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a class="navbar-brand" href="#">GeoSales AI</a>
+            <div class="nav-links">
+                <a href="#features">Возможности</a>
+                <a href="#pricing">Тарифы</a>
+                <a href="#contact">Связаться</a>
+                <a href="{{ url_for('admin') }}">Админ</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1>Автоматизируйте работу с торговыми точками</h1>
+            <p class="lead">Мгновенный сбор данных, точный MCC и персональные рекомендации по кросс-продажам</p>
+            <a href="#contact" class="btn btn-primary">Запросить демо</a>
+        </div>
+    </section>
+
+    <!-- Возможности -->
+    <section id="features" class="section">
+        <div class="container">
+            <h2 class="section-title">Что умеет GeoSales AI</h2>
+            <div class="features-grid">
+                <div class="feature-card liquid-glass">
+                    <div class="feature-icon"><i class="fas fa-search"></i></div>
+                    <h3>Автосбор данных</h3>
+                    <p>По названию или адресу получаем полный профиль ТСП: реквизиты, ОКВЭД, вывеску, отзывы.</p>
+                </div>
+                <div class="feature-card liquid-glass">
+                    <div class="feature-icon"><i class="fas fa-tag"></i></div>
+                    <h3>Точный MCC</h3>
+                    <p>ИИ определяет код категории с точностью 99,5%, исключая штрафы за мискодинг.</p>
+                </div>
+                <div class="feature-card liquid-glass">
+                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Умные рекомендации</h3>
+                    <p>На основе профиля и оборота подсказываем, какой продукт предложить именно этому клиенту.</p>
+                </div>
+                <div class="feature-card liquid-glass">
+                    <div class="feature-icon"><i class="fas fa-plug"></i></div>
+                    <h3>Интеграция в CRM</h3>
+                    <p>Готовый виджет для популярных CRM. Установка за 1 день без программистов.</p>
+                </div>
+                <div class="feature-card liquid-glass">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Безопасность</h3>
+                    <p>Данные хранятся в защищённом контуре, соответствие 152-ФЗ и GDPR.</p>
+                </div>
+                <div class="feature-card liquid-glass">
+                    <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                    <h3>Экономия времени</h3>
+                    <p>Сокращаем пресейл с 10 минут до 1 минуты. Менеджер успевает обработать в 3 раза больше точек.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Тарифы -->
+    <section id="pricing" class="section">
+        <div class="container">
+            <h2 class="section-title">Прозрачные тарифы</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card liquid-glass">
+                    <h3>Базовый</h3>
+                    <div class="price">29 900 ₽<span>/мес</span></div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> До 500 запросов в день</li>
+                        <li><i class="fas fa-check"></i> Определение MCC</li>
+                        <li><i class="fas fa-check"></i> Интеграция по API</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline">Оставить заявку</a>
+                </div>
+                <div class="pricing-card liquid-glass featured">
+                    <h3>Профессиональный</h3>
+                    <div class="price">59 900 ₽<span>/мес</span></div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Безлимитные запросы</li>
+                        <li><i class="fas fa-check"></i> Рекомендации кросс-продаж</li>
+                        <li><i class="fas fa-check"></i> Готовый виджет в CRM</li>
+                        <li><i class="fas fa-check"></i> Приоритетная поддержка</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">Оставить заявку</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Форма заявки -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="form-wrapper liquid-glass">
+                <h2 class="section-title">Запросить демо-доступ</h2>
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endwith %}
+                <form action="{{ url_for('submit') }}" method="post">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Имя *</label>
+                            <input type="text" name="name" class="liquid-input" required minlength="2" placeholder="Иван Петров">
+                        </div>
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" name="email" class="liquid-input" required placeholder="ivan@company.ru">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Оценка заинтересованности (1–10) *</label>
+                        <input type="number" name="rating" class="liquid-input" min="1" max="10" required placeholder="Насколько интересен продукт?">
+                    </div>
+                    <div class="form-group">
+                        <label>Комментарии и предложения</label>
+                        <textarea name="comment" class="liquid-input" rows="4" placeholder="Расскажите о ваших задачах..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 GeoSales AI. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript для нейронной сети -->
+    <script src="{{ url_for('static', filename='js/neural.js') }}"></script>
+</body>
+</html>
